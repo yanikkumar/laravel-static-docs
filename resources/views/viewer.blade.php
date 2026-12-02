@@ -41,7 +41,15 @@
         .docs-sidebar {
             background-color: var(--docs-sidebar-bg);
             border-right: 1px solid #dbe7ec;
-            min-height: calc(100vh - 60px);
+        }
+        @media (min-width: 768px) {
+            .docs-sidebar {
+                position: sticky;
+                top: 56px;
+                height: calc(100vh - 56px);
+                overflow-y: auto;
+                scrollbar-width: thin;
+            }
         }
         .docs-sidebar .section-title {
             font-size: 0.72rem;
@@ -246,7 +254,7 @@
             <main class="col-md-9 col-lg-10 py-4 px-4 px-lg-5">
                 <article class="docs-content">
                     <div class="docs-meta-strap mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <span><i class="fa fa-folder-open me-1"></i> {{ $doc['section'] ?? 'General' }}</span>
+                        <span><i class="fa {{ $doc['icon'] ?? 'fa-folder-open' }} me-1"></i> {{ $doc['section'] ?? 'General' }}</span>
                         @if (!empty($updatedHuman))
                             <span title="{{ $doc['updated_at'] ?? '' }}">
                                 <i class="fa fa-clock me-1"></i> Updated {{ $updatedHuman }}

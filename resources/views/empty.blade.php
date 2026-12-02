@@ -7,8 +7,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
 </head>
-<body style="background-color: #F0F9FA;">
-    <div class="container py-5">
+<body style="background-color: #F0F9FA;" class="min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="container py-4">
         <div class="card shadow-sm border-0 mx-auto" style="max-width: 620px; border-radius: 14px;">
             <div class="card-body p-5 text-center">
                 <i class="fa fa-book-open fa-3x mb-3" style="color: #214492;"></i>

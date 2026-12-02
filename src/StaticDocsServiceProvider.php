@@ -4,6 +4,7 @@ namespace Yanik\StaticDocs;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use Yanik\StaticDocs\Console\Commands\SeedDummyDocsCommand;
 use Yanik\StaticDocs\Services\DocsManager;
 
 class StaticDocsServiceProvider extends ServiceProvider
@@ -25,6 +26,10 @@ class StaticDocsServiceProvider extends ServiceProvider
         Blade::component('static-docs::components.help-button', 'static-docs-help-button');
 
         if ($this->app->runningInConsole()) {
+            $this->commands([
+                SeedDummyDocsCommand::class,
+            ]);
+
             $this->publishes([
                 __DIR__ . '/../config/static-docs.php' => config_path('static-docs.php'),
             ], 'static-docs-config');

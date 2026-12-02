@@ -19,6 +19,7 @@ Route::middleware(config('static-docs.admin_middleware', ['web', 'auth']))
         Route::post('/', [DocsAdminController::class, 'store'])->name('static-docs.admin.store');
         Route::get('/{slug}/edit', [DocsAdminController::class, 'edit'])->name('static-docs.admin.edit');
         Route::put('/{slug}', [DocsAdminController::class, 'update'])->name('static-docs.admin.update');
+        Route::delete('/bulk-destroy', [DocsAdminController::class, 'bulkDestroy'])->name('static-docs.admin.bulkDestroy');
         Route::delete('/{slug}', [DocsAdminController::class, 'destroy'])->name('static-docs.admin.destroy');
         Route::post('/theme', [DocsAdminController::class, 'updateTheme'])->name('static-docs.admin.theme');
         Route::post('/rebuild', [DocsAdminController::class, 'rebuild'])->name('static-docs.admin.rebuild');

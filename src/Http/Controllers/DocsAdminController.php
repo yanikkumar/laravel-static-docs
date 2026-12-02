@@ -11,9 +11,9 @@ class DocsAdminController extends Controller
 {
     public function index(Request $request, DocsManager $docs)
     {
-        $perPage = (int) $request->input('per_page', 10);
-        if (!in_array($perPage, [10, 25, 50], true)) {
-            $perPage = 10;
+        $perPage = (int) $request->input('per_page', 5);
+        if (!in_array($perPage, [5, 10, 25, 50], true)) {
+            $perPage = 5;
         }
 
         $pagination = $docs->paginateCursor($request->query('cursor'), $perPage);
@@ -110,6 +110,19 @@ class DocsAdminController extends Controller
 
         return redirect()->route('static-docs.admin.index')
             ->with('success', 'Documentation page deleted and static HTML rebuilt.');
+    }
+
+    public function bulkDestroy(Request $request, DocsManager $docs)
+    {
+        $validated = $request->validate([
+            'slugs'   => 'required|array|min:1',
+            'slugs.*' => 'required|string|max:120',
+        ]);
+
+        $count = $docs->deleteMany($validated['slugs']);
+
+        return redirect()->route('static-docs.admin.index')
+            ->with('success', "{$count} documentation page(s) deleted and static HTML rebuilt.");
     }
 
     public function updateTheme(Request $request, DocsManager $docs)

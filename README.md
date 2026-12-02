@@ -59,6 +59,12 @@ php artisan vendor:publish --tag=static-docs-views
 
 - **Docs Viewer**: Visit `/docs` (or your configured `route_prefix`).
 - **Docs Manager**: Visit `/docs-manager` (or your configured `admin_route_prefix`).
+- **Seed Sample Docs** (optional, great for testing):
+  ```bash
+  php artisan static-docs:seed
+  # or reset & seed fresh:
+  php artisan static-docs:seed --fresh
+  ```
 - **Contextual Help Component**:
   ```blade
   <x-static-docs-help-button slug="advertisements" label="Know how this works" />

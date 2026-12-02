@@ -25,7 +25,7 @@
                                 @endif
 
                                 <div class="row">
-                                    <div class="col-md-4 mb-3">
+                                    <div class="col-md-3 mb-3">
                                         <label class="font-weight-bold">Page Title <span class="text-danger">*</span></label>
                                         <input type="text" id="doc_title" name="title" class="form-control @error('title') is-invalid @enderror"
                                                value="{{ old('title', $doc['title']) }}" placeholder="e.g. Advertisements Guide" required>
@@ -58,7 +58,7 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-1 mb-3">
+                                    <div class="col-md-2 mb-3">
                                         <label class="font-weight-bold">Icon</label>
                                         <input type="text" name="icon" class="form-control"
                                                value="{{ old('icon', $doc['icon'] ?? 'fa-book-open') }}" placeholder="fa-book">

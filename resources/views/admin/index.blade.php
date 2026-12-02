@@ -23,6 +23,15 @@
                                 <small class="text-muted">Database-free Markdown - Static HTML generator.</small>
                             </div>
                             <div class="d-inline-flex align-items-center ms-auto" style="gap: 8px;">
+                                <form id="bulk-delete-docs-form" action="{{ route('static-docs.admin.bulkDestroy') }}" method="POST"
+                                      class="d-inline m-0"
+                                      onsubmit="return confirm('Delete all selected documentation pages?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" id="bulk-delete-docs-btn" class="btn btn-danger font-weight-bold d-none">
+                                        <i class="fa fa-trash mr-1"></i> Delete Selected (<span id="bulk-delete-count">0</span>)
+                                    </button>
+                                </form>
                                 <a href="{{ route('static-docs.index') }}" target="_blank" class="btn btn-outline-info font-weight-bold">
                                     <i class="fa fa-external-link-alt mr-1"></i> View Docs
                                 </a>
@@ -43,6 +52,9 @@
                                 <table class="table table-bordered table-hover table-sm mb-0">
                                     <thead class="thead-light">
                                         <tr>
+                                            <th style="width: 36px;" class="text-center">
+                                                <input type="checkbox" id="select-all-docs" title="Select all">
+                                            </th>
                                             <th style="width: 60px;">Order</th>
                                             <th>Sidebar Section</th>
                                             <th>Title</th>
@@ -54,6 +66,9 @@
                                     <tbody>
                                         @forelse ($docs as $doc)
                                             <tr>
+                                                <td class="text-center">
+                                                    <input type="checkbox" class="doc-row-checkbox" value="{{ $doc['slug'] }}">
+                                                </td>
                                                 <td class="text-center font-weight-bold">{{ $doc['order'] ?? 10 }}</td>
                                                 <td><span class="badge badge-secondary">{{ $doc['section'] ?? 'General' }}</span></td>
                                                 <td class="font-weight-bold text-primary">
@@ -93,7 +108,7 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="6" class="text-center text-muted py-4">
+                                                <td colspan="7" class="text-center text-muted py-4">
                                                     No documentation pages yet. Click <strong>Add Doc Page</strong> to generate your first static doc.
                                                 </td>
                                             </tr>
@@ -202,4 +217,41 @@
             </div>
         </div>
     </div>
+
+    <script>
+        (function () {
+            var selectAll = document.getElementById('select-all-docs');
+            var bulkForm = document.getElementById('bulk-delete-docs-form');
+            var bulkBtn = document.getElementById('bulk-delete-docs-btn');
+            var countSpan = document.getElementById('bulk-delete-count');
+
+            function syncBulkState() {
+                var checked = document.querySelectorAll('.doc-row-checkbox:checked');
+                if (countSpan) countSpan.textContent = checked.length;
+                if (bulkBtn) bulkBtn.classList.toggle('d-none', checked.length === 0);
+            }
+
+            selectAll?.addEventListener('change', function () {
+                document.querySelectorAll('.doc-row-checkbox').forEach(function (cb) {
+                    cb.checked = selectAll.checked;
+                });
+                syncBulkState();
+            });
+
+            document.querySelectorAll('.doc-row-checkbox').forEach(function (cb) {
+                cb.addEventListener('change', syncBulkState);
+            });
+
+            bulkForm?.addEventListener('submit', function () {
+                bulkForm.querySelectorAll('input[name="slugs[]"]').forEach(function (el) { el.remove(); });
+                document.querySelectorAll('.doc-row-checkbox:checked').forEach(function (cb) {
+                    var hidden = document.createElement('input');
+                    hidden.type = 'hidden';
+                    hidden.name = 'slugs[]';
+                    hidden.value = cb.value;
+                    bulkForm.appendChild(hidden);
+                });
+            });
+        })();
+    </script>
 @endsection

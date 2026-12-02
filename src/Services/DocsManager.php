@@ -239,23 +239,49 @@ class DocsManager
 
     public function delete(string $slug): bool
     {
-        $cleanSlug = $this->sanitizeSlug($slug);
-        if ($cleanSlug === '') {
-            return false;
+        return $this->deleteMany([$slug]) > 0;
+    }
+
+    /**
+     * Delete multiple documentation pages by slug and rebuild remaining static HTML once.
+     *
+     * @param  array<int, string>  $slugs
+     */
+    public function deleteMany(array $slugs): int
+    {
+        $cleanSlugs = array_values(array_unique(array_filter(
+            array_map(fn ($s) => $this->sanitizeSlug((string) $s), $slugs)
+        )));
+
+        if ($cleanSlugs === []) {
+            return 0;
         }
 
-        $docs = array_values(array_filter(
-            $this->all(),
-            fn (array $item): bool => ($item['slug'] ?? '') !== $cleanSlug
-        ));
+        $lookup = array_flip($cleanSlugs);
+        $before = $this->all();
+        $after = [];
+        $deletedCount = 0;
 
-        File::delete($this->markdownFile($cleanSlug));
-        File::delete($this->htmlFile($cleanSlug));
-        File::put($this->manifestFile, json_encode($docs, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        foreach ($before as $item) {
+            $itemSlug = $item['slug'] ?? '';
+            if (isset($lookup[$itemSlug])) {
+                File::delete($this->markdownFile($itemSlug));
+                File::delete($this->htmlFile($itemSlug));
+                $deletedCount++;
+            } else {
+                $after[] = $item;
+            }
+        }
 
+        foreach ($after as $idx => &$docItem) {
+            $docItem['order'] = $idx + 1;
+        }
+        unset($docItem);
+
+        File::put($this->manifestFile, json_encode($after, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
         $this->rebuildAll();
 
-        return true;
+        return $deletedCount;
     }
 
     public function getTheme(): array
