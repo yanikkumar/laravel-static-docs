@@ -1,9 +1,9 @@
 <?php
 
-namespace Yanik\StaticDocs\Console\Commands;
+namespace YanikKumar\StaticDocs\Console\Commands;
 
 use Illuminate\Console\Command;
-use Yanik\StaticDocs\Services\DocsManager;
+use YanikKumar\StaticDocs\Services\DocsManager;
 
 class SeedDummyDocsCommand extends Command
 {

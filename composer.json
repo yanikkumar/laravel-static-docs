@@ -1,6 +1,6 @@
 {
     "name": "yanikkumar/laravel-static-docs",
-    "description": "Database-free static HTML documentation generator & CMS manager for Laravel",
+    "description": "Database-free static HTML documentation generator & manager for Laravel",
     "type": "library",
     "license": "MIT",
     "homepage": "https://github.com/yanikkumar/laravel-static-docs",
@@ -15,13 +15,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Yanik\\StaticDocs\\": "src/"
+            "YanikKumar\\StaticDocs\\": "src/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Yanik\\StaticDocs\\StaticDocsServiceProvider"
+                "YanikKumar\\StaticDocs\\StaticDocsServiceProvider"
             ]
         }
     }

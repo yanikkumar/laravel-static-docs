@@ -1,6 +1,6 @@
 <?php
 
-namespace Yanik\StaticDocs\Services;
+namespace YanikKumar\StaticDocs\Services;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\File;

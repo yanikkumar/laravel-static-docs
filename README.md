@@ -13,17 +13,10 @@ Write documentation in Markdown from an admin UI, organize pages into sidebar se
 
 ## Installation
 
-Install directly via Composer:
+Install directly via Composer (Packagist):
 
 ```bash
 composer require yanikkumar/laravel-static-docs
-```
-
-*(Note: If installing directly from GitHub before the package is indexed on Packagist, run these two commands instead — no manual `composer.json` editing needed:)*
-
-```bash
-composer config repositories.static-docs vcs https://github.com/yanikkumar/laravel-static-docs
-composer require yanikkumar/laravel-static-docs:dev-main
 ```
 
 ### Optional: Publish Config / Views & Seed Sample Docs

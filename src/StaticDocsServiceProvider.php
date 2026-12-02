@@ -1,11 +1,11 @@
 <?php
 
-namespace Yanik\StaticDocs;
+namespace YanikKumar\StaticDocs;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
-use Yanik\StaticDocs\Console\Commands\SeedDummyDocsCommand;
-use Yanik\StaticDocs\Services\DocsManager;
+use YanikKumar\StaticDocs\Console\Commands\SeedDummyDocsCommand;
+use YanikKumar\StaticDocs\Services\DocsManager;
 
 class StaticDocsServiceProvider extends ServiceProvider
 {

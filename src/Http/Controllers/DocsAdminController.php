@@ -1,11 +1,11 @@
 <?php
 
-namespace Yanik\StaticDocs\Http\Controllers;
+namespace YanikKumar\StaticDocs\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\File;
-use Yanik\StaticDocs\Services\DocsManager;
+use YanikKumar\StaticDocs\Services\DocsManager;
 
 class DocsAdminController extends Controller
 {

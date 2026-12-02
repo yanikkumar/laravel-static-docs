@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Yanik\StaticDocs\Http\Controllers\DocsAdminController;
-use Yanik\StaticDocs\Http\Controllers\DocsViewerController;
+use YanikKumar\StaticDocs\Http\Controllers\DocsAdminController;
+use YanikKumar\StaticDocs\Http\Controllers\DocsViewerController;
 
 Route::middleware(config('static-docs.viewer_middleware', ['web']))
     ->prefix(config('static-docs.route_prefix', 'docs'))
