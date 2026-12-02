@@ -1,8 +1,9 @@
 {
-    "name": "yanik/laravel-static-docs",
+    "name": "yanikkumar/laravel-static-docs",
     "description": "Database-free static HTML documentation generator & CMS manager for Laravel",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://github.com/yanikkumar/laravel-static-docs",
     "authors": [
         {
             "name": "Yanik Kumar"

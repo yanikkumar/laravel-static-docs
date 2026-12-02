@@ -1,4 +1,4 @@
-# yanik/laravel-static-docs
+# yanikkumar/laravel-static-docs
 
 A lightweight, **database-free** static HTML documentation generator and CMS manager for Laravel.  
 Write documentation in Markdown from an admin UI, organize pages into sidebar sections with automatic `#anchor` sub-topics, customize the theme & project logo, and compile everything into fast static HTML files.
@@ -16,14 +16,14 @@ Write documentation in Markdown from an admin UI, organize pages into sidebar se
 Install directly via Composer:
 
 ```bash
-composer require yanik/laravel-static-docs
+composer require yanikkumar/laravel-static-docs
 ```
 
 *(Note: If installing directly from GitHub before the package is indexed on Packagist, run these two commands instead — no manual `composer.json` editing needed:)*
 
 ```bash
 composer config repositories.static-docs vcs https://github.com/yanikkumar/laravel-static-docs
-composer require yanik/laravel-static-docs:dev-main
+composer require yanikkumar/laravel-static-docs:dev-main
 ```
 
 ### Optional: Publish Config / Views & Seed Sample Docs
