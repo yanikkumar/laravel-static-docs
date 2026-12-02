@@ -1,6 +1,6 @@
 # yanik/laravel-static-docs
 
-A lightweight, **database-free** static HTML documentation generator and CMS manager for Laravel.  
+A lightweight, **database-free** static HTML documentation generator and manager for Laravel.  
 Write documentation in Markdown from an admin UI, organize pages into sidebar sections with automatic `#anchor` sub-topics, customize the theme & project logo, and compile everything into fast static HTML files.
 
 ## Features
@@ -19,7 +19,7 @@ Write documentation in Markdown from an admin UI, organize pages into sidebar se
 "repositories": [
     {
         "type": "vcs",
-        "url": "https://github.com/yanikkumar`/laravel-static-docs"
+        "url": "https://github.com/yanikkumar/laravel-static-docs"
     }
 ]
 ```
