@@ -9,7 +9,7 @@ class SeedDummyDocsCommand extends Command
 {
     protected $signature = 'static-docs:seed {--fresh : Clear existing docs before seeding dummy pages}';
 
-    protected $description = 'Seed sample static documentation pages to test yanik/laravel-static-docs';
+    protected $description = 'Seed sample static documentation pages to test yanikkumar/laravel-static-docs';
 
     public function handle(DocsManager $docs): int
     {
@@ -26,7 +26,7 @@ class SeedDummyDocsCommand extends Command
                 'title'   => 'Introduction',
                 'section' => 'Getting Started',
                 'icon'    => 'fa-rocket',
-                'content' => "# Welcome to Project Documentation\n\nThis documentation is powered by **yanik/laravel-static-docs** — a zero-database Markdown to static HTML generator.\n\n## Key Features\n- **Fast Static HTML**: Pages are compiled once and served directly.\n- **#Anchor Sub-Topics**: Every `##` and `###` heading appears automatically in the sidebar.\n- **Custom Themes & Logo**: Configure colors, presets, and your project logo.\n\n## Quick Start\n1. Open the **Docs Manager**.\n2. Create or edit a Markdown page.\n3. Share the generated URL or embed `<x-static-docs-help-button slug=\"introduction\" />`.\n",
+                'content' => "# Welcome to Project Documentation\n\nThis documentation is powered by **yanikkumar/laravel-static-docs** — a zero-database Markdown to static HTML generator.\n\n## Key Features\n- **Fast Static HTML**: Pages are compiled once and served directly.\n- **#Anchor Sub-Topics**: Every `##` and `###` heading appears automatically in the sidebar.\n- **Custom Themes & Logo**: Configure colors, presets, and your project logo.\n\n## Quick Start\n1. Open the **Docs Manager**.\n2. Create or edit a Markdown page.\n3. Share the generated URL or embed `<x-static-docs-help-button slug=\"introduction\" />`.\n",
             ],
             [
                 'slug'    => 'installation-guide',
