@@ -1,6 +1,6 @@
 # yanik/laravel-static-docs
 
-A lightweight, **database-free** static HTML documentation generator and manager for Laravel.  
+A lightweight, **database-free** static HTML documentation generator and CMS manager for Laravel.  
 Write documentation in Markdown from an admin UI, organize pages into sidebar sections with automatic `#anchor` sub-topics, customize the theme & project logo, and compile everything into fast static HTML files.
 
 ## Features
@@ -11,30 +11,27 @@ Write documentation in Markdown from an admin UI, organize pages into sidebar se
 - **Theme & Logo Customizer**: Choose built-in presets, upload or link a project logo, customize primary/secondary/sidebar colors, and inject custom CSS.
 - **Contextual Help Button**: Drop `<x-static-docs-help-button slug="your-page" />` anywhere in Blade views to link users directly to the relevant documentation page.
 
-## Installation (via GitHub Repository)
+## Installation
 
-1. Add the VCS repository in your project's `composer.json`:
-
-```json
-"repositories": [
-    {
-        "type": "vcs",
-        "url": "https://github.com/yanikkumar/laravel-static-docs"
-    }
-]
-```
-
-2. Require the package:
+Install directly via Composer:
 
 ```bash
+composer require yanik/laravel-static-docs
+```
+
+*(Note: If installing directly from GitHub before the package is indexed on Packagist, run these two commands instead — no manual `composer.json` editing needed:)*
+
+```bash
+composer config repositories.static-docs vcs https://github.com/yanikkumar/laravel-static-docs
 composer require yanik/laravel-static-docs:dev-main
 ```
 
-3. (Optional) Publish the config and/or views:
+### Optional: Publish Config / Views & Seed Sample Docs
 
 ```bash
 php artisan vendor:publish --tag=static-docs-config
 php artisan vendor:publish --tag=static-docs-views
+php artisan static-docs:seed
 ```
 
 ## Configuration (`config/static-docs.php`)
@@ -59,7 +56,7 @@ php artisan vendor:publish --tag=static-docs-views
 
 - **Docs Viewer**: Visit `/docs` (or your configured `route_prefix`).
 - **Docs Manager**: Visit `/docs-manager` (or your configured `admin_route_prefix`).
-- **Seed Sample Docs** (optional, great for testing):
+- **Seed Sample Docs**:
   ```bash
   php artisan static-docs:seed
   # or reset & seed fresh:
