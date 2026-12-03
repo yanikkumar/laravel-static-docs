@@ -76,6 +76,9 @@
                                             <button type="button" id="doc-insert-image-btn" class="btn btn-sm btn-outline-primary font-weight-bold">
                                                 <i class="fa fa-image mr-1"></i> Insert Image
                                             </button>
+                                            <button type="button" id="doc-insert-video-btn" class="btn btn-sm btn-outline-danger font-weight-bold">
+                                                <i class="fa fa-video mr-1"></i> Insert Video
+                                            </button>
                                             <span id="doc-image-upload-status" class="small text-muted"></span>
                                         </div>
                                     </div>
@@ -104,12 +107,12 @@
     <div class="modal fade" id="doc-preview-modal" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
             <div class="modal-content">
-                <div class="modal-header bg-light">
-                    <h5 class="modal-title font-weight-bold">
-                        <i class="fa fa-eye text-white mr-2"></i>
-                        <span id="doc-preview-title text-white">Documentation Preview</span>
+                <div class="modal-header bg-light" style="color: #334155;">
+                    <h5 class="modal-title font-weight-bold" style="color: #334155;">
+                        <i class="fa fa-eye mr-2" style="color: #334155;"></i>
+                        <span id="doc-preview-title" style="color: #334155;">Documentation Preview</span>
                     </h5>
-                    <button type="button" class="close btn-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close btn-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close" style="color: #334155;">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
@@ -135,6 +138,8 @@
         .docs-preview-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
         .docs-preview-content table th, .docs-preview-content table td { border: 1px solid #dbe7ec; padding: 0.5rem 0.75rem; }
         .docs-preview-content table th { background: #F0F9FA; color: #214492; }
+        .docs-preview-content .docs-video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin: 1rem 0; border: 1px solid #dbe7ec; background: #0f172a; }
+        .docs-preview-content .docs-video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
     </style>
 
     <script>
@@ -188,6 +193,23 @@
 
             insertBtn?.addEventListener('click', function () {
                 fileInput?.click();
+            });
+
+            function extractYouTubeId(url) {
+                var match = (url || '').trim().match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+                return match ? match[1] : null;
+            }
+
+            document.getElementById('doc-insert-video-btn')?.addEventListener('click', function () {
+                var url = prompt('Paste a YouTube video URL (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...):');
+                if (!url) return;
+                var videoId = extractYouTubeId(url);
+                if (!videoId) {
+                    alert('Please enter a valid YouTube video URL.');
+                    return;
+                }
+                insertAtCursor('\n[youtube:' + videoId + ']\n');
+                if (statusEl) statusEl.textContent = 'YouTube video inserted!';
             });
 
             fileInput?.addEventListener('change', function () {

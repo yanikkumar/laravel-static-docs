@@ -344,6 +344,23 @@ class DocsManager
     }
 
     /**
+     * Convert Markdown (including [youtube:ID] shortcodes) to HTML with heading #anchors.
+     *
+     * @return array{html: string, headings: array<int, array{level: int, id: string, text: string}>}
+     */
+    public function renderMarkdown(string $markdown): array
+    {
+        $rawHtml = Str::markdown($markdown);
+        $withVideos = preg_replace(
+            '/\[youtube:([A-Za-z0-9_-]{11})\]/',
+            '<div class="docs-video-wrapper"><iframe src="https://www.youtube.com/embed/$1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>',
+            $rawHtml
+        ) ?? $rawHtml;
+
+        return $this->extractHeadingsAndInjectIds($withVideos);
+    }
+
+    /**
      * Inject id="<slug>" attributes onto h2/h3 headings and return sub-topic anchor metadata.
      *
      * @return array{html: string, headings: array<int, array{level: int, id: string, text: string}>}
@@ -402,8 +419,7 @@ class DocsManager
 
             $mdFile = $this->markdownFile($slug);
             $markdown = File::exists($mdFile) ? File::get($mdFile) : '';
-            $rawHtml = Str::markdown($markdown);
-            $extracted = $this->extractHeadingsAndInjectIds($rawHtml);
+            $extracted = $this->renderMarkdown($markdown);
 
             $prevDoc = $index > 0 ? $docs[$index - 1] : null;
             $nextDoc = $index < (count($docs) - 1) ? $docs[$index + 1] : null;

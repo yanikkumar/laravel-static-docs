@@ -199,6 +199,25 @@
             margin: 1rem 0;
             display: block;
         }
+        .docs-video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            margin: 1.25rem 0;
+            border: 1px solid #dbe7ec;
+            box-shadow: 0 4px 14px rgba(33, 68, 146, 0.1);
+            background: #0f172a;
+        }
+        .docs-video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
         {!! $theme['custom_css'] ?? '' !!}
     </style>
 </head>

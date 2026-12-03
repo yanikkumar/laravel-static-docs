@@ -189,8 +189,7 @@ class DocsAdminController extends Controller
     public function preview(Request $request, DocsManager $docs)
     {
         $content = (string) $request->input('content', '');
-        $rawHtml = Str::markdown($content);
-        $extracted = $docs->extractHeadingsAndInjectIds($rawHtml);
+        $extracted = $docs->renderMarkdown($content);
 
         return response()->json([
             'html'     => $extracted['html'],
