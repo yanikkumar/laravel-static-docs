@@ -11,6 +11,7 @@ class DocsManager
     protected string $basePath;
     protected string $markdownPath;
     protected string $htmlPath;
+    protected string $imagesPath;
     protected string $manifestFile;
     protected string $themeFile;
     protected array $config;
@@ -21,17 +22,29 @@ class DocsManager
         $this->basePath = rtrim($config['storage_path'] ?? storage_path('app/docs'), '/\\');
         $this->markdownPath = $this->basePath . DIRECTORY_SEPARATOR . 'markdown';
         $this->htmlPath = $this->basePath . DIRECTORY_SEPARATOR . 'html';
+        $this->imagesPath = $this->basePath . DIRECTORY_SEPARATOR . 'images';
         $this->manifestFile = $this->basePath . DIRECTORY_SEPARATOR . 'manifest.json';
         $this->themeFile = $this->basePath . DIRECTORY_SEPARATOR . 'theme.json';
     }
 
     protected function ensureDirectories(): void
     {
-        foreach ([$this->basePath, $this->markdownPath, $this->htmlPath] as $dir) {
+        foreach ([$this->basePath, $this->markdownPath, $this->htmlPath, $this->imagesPath] as $dir) {
             if (!File::isDirectory($dir)) {
                 File::makeDirectory($dir, 0775, true, true);
             }
         }
+    }
+
+    public function imagesDirectory(): string
+    {
+        $this->ensureDirectories();
+        return $this->imagesPath;
+    }
+
+    public function imageFile(string $filename): string
+    {
+        return $this->imagesPath . DIRECTORY_SEPARATOR . basename($filename);
     }
 
     public function sanitizeSlug(string $slug): string

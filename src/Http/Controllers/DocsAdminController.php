@@ -162,4 +162,26 @@ class DocsAdminController extends Controller
         return redirect()->route('static-docs.admin.index')
             ->with('success', "Rebuilt {$count} static HTML documentation page(s).");
     }
+
+    public function uploadImage(Request $request, DocsManager $docs)
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,jpg,png,gif,webp,svg|max:5120',
+        ]);
+
+        $file = $request->file('image');
+        $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
+        $baseName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+        $safeBase = preg_replace('/[^A-Za-z0-9_-]/', '-', $baseName) ?: 'image';
+        $filename = date('YmdHis') . '_' . substr(md5((string) microtime(true)), 0, 6) . '_' . trim($safeBase, '-') . '.' . $ext;
+
+        $file->move($docs->imagesDirectory(), $filename);
+
+        $url = route('static-docs.image', ['filename' => $filename], false);
+
+        return response()->json([
+            'url'      => $url,
+            'markdown' => '![' . ($baseName ?: 'image') . '](' . $url . ')',
+        ]);
+    }
 }

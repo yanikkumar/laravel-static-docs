@@ -66,11 +66,20 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <label class="font-weight-bold mb-0">Markdown Content <span class="text-danger">*</span></label>
-                                        <small class="text-muted">Use <code>## Heading</code> and <code>### Subheading</code> to auto-generate <code>#anchor</code> sub-topics in the sidebar.</small>
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2" style="gap: 8px;">
+                                        <div>
+                                            <label class="font-weight-bold mb-0">Markdown Content <span class="text-danger">*</span></label>
+                                            <small class="text-muted d-block">Use <code>## Heading</code> / <code>### Subheading</code> for <code>#anchor</code> sub-topics. Paste or drop images directly into the editor.</small>
+                                        </div>
+                                        <div class="d-inline-flex align-items-center" style="gap: 6px;">
+                                            <input type="file" id="doc-image-upload-input" accept="image/*" class="d-none">
+                                            <button type="button" id="doc-insert-image-btn" class="btn btn-sm btn-outline-primary font-weight-bold">
+                                                <i class="fa fa-image mr-1"></i> Insert Image
+                                            </button>
+                                            <span id="doc-image-upload-status" class="small text-muted"></span>
+                                        </div>
                                     </div>
-                                    <textarea name="content" rows="16" class="form-control font-monospace @error('content') is-invalid @enderror"
+                                    <textarea id="doc_content_editor" name="content" rows="16" class="form-control font-monospace @error('content') is-invalid @enderror"
                                               required>{{ old('content', $doc['content']) }}</textarea>
                                 </div>
 
@@ -87,6 +96,90 @@
             </div>
         </div>
     </div>
+
+    <script>
+        (function () {
+            var editor = document.getElementById('doc_content_editor');
+            var fileInput = document.getElementById('doc-image-upload-input');
+            var insertBtn = document.getElementById('doc-insert-image-btn');
+            var statusEl = document.getElementById('doc-image-upload-status');
+            var uploadUrl = @json(route('static-docs.admin.uploadImage'));
+            var csrfToken = @json(csrf_token());
+
+            function insertAtCursor(text) {
+                if (!editor) return;
+                var start = editor.selectionStart ?? editor.value.length;
+                var end = editor.selectionEnd ?? editor.value.length;
+                editor.value = editor.value.slice(0, start) + text + editor.value.slice(end);
+                editor.selectionStart = editor.selectionEnd = start + text.length;
+                editor.focus();
+            }
+
+            async function uploadDocImage(file) {
+                if (!file || !file.type.startsWith('image/')) return;
+                if (statusEl) statusEl.textContent = 'Uploading image...';
+                if (insertBtn) insertBtn.disabled = true;
+
+                var formData = new FormData();
+                formData.append('image', file);
+                formData.append('_token', csrfToken);
+
+                try {
+                    var res = await fetch(uploadUrl, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+                        body: formData
+                    });
+                    if (!res.ok) {
+                        var err = await res.json().catch(function () { return {}; });
+                        throw new Error(err.message || 'Upload failed');
+                    }
+                    var data = await res.json();
+                    insertAtCursor('\n' + data.markdown + '\n');
+                    if (statusEl) statusEl.textContent = 'Image inserted!';
+                } catch (e) {
+                    if (statusEl) statusEl.textContent = e.message || 'Upload error';
+                    alert('Could not upload image: ' + (e.message || 'Unknown error'));
+                } finally {
+                    if (insertBtn) insertBtn.disabled = false;
+                    if (fileInput) fileInput.value = '';
+                }
+            }
+
+            insertBtn?.addEventListener('click', function () {
+                fileInput?.click();
+            });
+
+            fileInput?.addEventListener('change', function () {
+                if (fileInput.files && fileInput.files[0]) {
+                    uploadDocImage(fileInput.files[0]);
+                }
+            });
+
+            editor?.addEventListener('paste', function (e) {
+                var items = (e.clipboardData || {}).items || [];
+                for (var i = 0; i < items.length; i++) {
+                    if (items[i].type.indexOf('image/') === 0) {
+                        e.preventDefault();
+                        uploadDocImage(items[i].getAsFile());
+                        break;
+                    }
+                }
+            });
+
+            editor?.addEventListener('dragover', function (e) {
+                e.preventDefault();
+            });
+
+            editor?.addEventListener('drop', function (e) {
+                var files = (e.dataTransfer || {}).files || [];
+                if (files.length && files[0].type.startsWith('image/')) {
+                    e.preventDefault();
+                    uploadDocImage(files[0]);
+                }
+            });
+        })();
+    </script>
 
     @if (!$isEdit)
         <script>

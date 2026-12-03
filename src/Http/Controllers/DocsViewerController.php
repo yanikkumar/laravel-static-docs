@@ -38,4 +38,20 @@ class DocsViewerController extends Controller
             'Content-Type' => 'text/html; charset=UTF-8',
         ]);
     }
+
+    public function image(string $filename, DocsManager $docs)
+    {
+        if (!preg_match('/^[A-Za-z0-9._-]+$/', $filename)) {
+            abort(404);
+        }
+
+        $path = $docs->imageFile($filename);
+        if (!File::exists($path)) {
+            abort(404);
+        }
+
+        return response()->file($path, [
+            'Cache-Control' => 'private, max-age=86400',
+        ]);
+    }
 }

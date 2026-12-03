@@ -9,6 +9,7 @@ Write documentation in Markdown from an admin UI, organize pages into sidebar se
 - **Automatic `#anchor` Sub-Topics**: `##` and `###` Markdown headings automatically receive `id="..."` anchors and appear as nested `#sub-topic` links under the active page in the sidebar.
 - **Public or Guarded Access**: Works with or without authentication middleware (`viewer_middleware` can be `['web']` for public docs or `['web', 'auth']` for private/internal docs).
 - **Theme & Logo Customizer**: Choose built-in presets, upload or link a project logo, customize primary/secondary/sidebar colors, and inject custom CSS.
+- **Image Upload & Paste/Drop**: Click **Insert Image**, drag-and-drop, or paste (`Ctrl+V`) screenshots directly into the Markdown editor — images are stored in `storage/app/docs/images` and served through the same `viewer_middleware` guard as your docs.
 - **Contextual Help Button**: Drop `<x-static-docs-help-button slug="your-page" />` anywhere in Blade views to link users directly to the relevant documentation page.
 
 ## Installation

@@ -190,6 +190,15 @@
             color: var(--docs-primary);
             font-weight: 700;
         }
+        .docs-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #dbe7ec;
+            box-shadow: 0 4px 14px rgba(33, 68, 146, 0.08);
+            margin: 1rem 0;
+            display: block;
+        }
         {!! $theme['custom_css'] ?? '' !!}
     </style>
 </head>
