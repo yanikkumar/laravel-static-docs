@@ -106,8 +106,8 @@
             <div class="modal-content">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold">
-                        <i class="fa fa-eye text-primary mr-2"></i>
-                        <span id="doc-preview-title">Documentation Preview</span>
+                        <i class="fa fa-eye text-white mr-2"></i>
+                        <span id="doc-preview-title text-white">Documentation Preview</span>
                     </h5>
                     <button type="button" class="close btn-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
