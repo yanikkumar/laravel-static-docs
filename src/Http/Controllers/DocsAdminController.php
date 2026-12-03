@@ -5,6 +5,7 @@ namespace YanikKumar\StaticDocs\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use YanikKumar\StaticDocs\Services\DocsManager;
 
 class DocsAdminController extends Controller
@@ -182,6 +183,18 @@ class DocsAdminController extends Controller
         return response()->json([
             'url'      => $url,
             'markdown' => '![' . ($baseName ?: 'image') . '](' . $url . ')',
+        ]);
+    }
+
+    public function preview(Request $request, DocsManager $docs)
+    {
+        $content = (string) $request->input('content', '');
+        $rawHtml = Str::markdown($content);
+        $extracted = $docs->extractHeadingsAndInjectIds($rawHtml);
+
+        return response()->json([
+            'html'     => $extracted['html'],
+            'headings' => $extracted['headings'],
         ]);
     }
 }

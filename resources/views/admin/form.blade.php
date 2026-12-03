@@ -85,6 +85,9 @@
 
                                 <div class="text-right border-top pt-3">
                                     <a href="{{ route('static-docs.admin.index') }}" class="btn btn-secondary mr-2">Cancel</a>
+                                    <button type="button" id="doc-preview-btn" class="btn btn-outline-info font-weight-bold mr-2">
+                                        <i class="fa fa-eye mr-1"></i> Preview
+                                    </button>
                                     <button type="submit" class="btn btn-success font-weight-bold px-4">
                                         <i class="fa fa-save mr-1"></i> {{ $isEdit ? 'Save & Regenerate HTML' : 'Create & Generate HTML' }}
                                     </button>
@@ -96,6 +99,43 @@
             </div>
         </div>
     </div>
+
+    {{-- Live Markdown Preview Modal --}}
+    <div class="modal fade" id="doc-preview-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title font-weight-bold">
+                        <i class="fa fa-eye text-primary mr-2"></i>
+                        <span id="doc-preview-title">Documentation Preview</span>
+                    </h5>
+                    <button type="button" class="close btn-close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="doc-preview-body" class="docs-preview-content"></div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal">Close Preview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .docs-preview-content { line-height: 1.75; color: #1e293b; }
+        .docs-preview-content h1, .docs-preview-content h2, .docs-preview-content h3 { font-weight: 700; color: #214492; margin-top: 1.25rem; }
+        .docs-preview-content h1 { font-size: 1.85rem; border-bottom: 2px solid #E0F3E8; padding-bottom: 0.45rem; margin-top: 0; }
+        .docs-preview-content pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 10px; overflow-x: auto; }
+        .docs-preview-content code { background: #F0F9FA; color: #214492; padding: 0.15rem 0.35rem; border-radius: 6px; }
+        .docs-preview-content pre code { background: transparent; color: inherit; padding: 0; }
+        .docs-preview-content blockquote { border-left: 4px solid #049304; background: #F0F9FA; padding: 0.75rem 1rem; }
+        .docs-preview-content img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #dbe7ec; margin: 0.75rem 0; display: block; }
+        .docs-preview-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        .docs-preview-content table th, .docs-preview-content table td { border: 1px solid #dbe7ec; padding: 0.5rem 0.75rem; }
+        .docs-preview-content table th { background: #F0F9FA; color: #214492; }
+    </style>
 
     <script>
         (function () {
@@ -176,6 +216,47 @@
                 if (files.length && files[0].type.startsWith('image/')) {
                     e.preventDefault();
                     uploadDocImage(files[0]);
+                }
+            });
+
+            var previewBtn = document.getElementById('doc-preview-btn');
+            var previewModal = document.getElementById('doc-preview-modal');
+            var previewBody = document.getElementById('doc-preview-body');
+            var previewTitle = document.getElementById('doc-preview-title');
+            var previewUrl = @json(route('static-docs.admin.preview'));
+
+            function openPreviewModal() {
+                if (window.jQuery && typeof window.jQuery(previewModal).modal === 'function') {
+                    window.jQuery(previewModal).modal('show');
+                } else if (window.bootstrap && window.bootstrap.Modal) {
+                    window.bootstrap.Modal.getOrCreateInstance(previewModal).show();
+                }
+            }
+
+            previewBtn?.addEventListener('click', async function () {
+                var titleVal = document.getElementById('doc_title')?.value?.trim();
+                if (previewTitle) previewTitle.textContent = titleVal ? ('Preview: ' + titleVal) : 'Documentation Preview';
+                if (previewBody) previewBody.innerHTML = '<div class="text-center text-muted py-4"><i class="fa fa-spinner fa-spin mr-2"></i>Rendering preview...</div>';
+                openPreviewModal();
+
+                try {
+                    var res = await fetch(previewUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken
+                        },
+                        body: JSON.stringify({ content: editor ? editor.value : '' })
+                    });
+                    var data = await res.json();
+                    if (previewBody) {
+                        previewBody.innerHTML = data.html || '<p class="text-muted">Nothing to preview.</p>';
+                    }
+                } catch (e) {
+                    if (previewBody) {
+                        previewBody.innerHTML = '<div class="alert alert-danger">Could not render preview.</div>';
+                    }
                 }
             });
         })();
